@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Scrawlet">
+    <rect x="4" y="4" width="120" height="120" rx="28" fill="#0038A8"/>
+    <path d="M80 42 C72 32 46 34 46 50 C46 66 82 60 82 78 C82 96 54 98 44 86"
+          transform="translate(64 64) scale(1.25) translate(-64 -64)"
+          fill="none" stroke="#E8E4DC" stroke-width="15"
+          stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

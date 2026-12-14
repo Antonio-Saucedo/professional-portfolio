@@ -14,6 +14,8 @@ import './App.css';
 import WindIcon from './assets/weatherIcons/wind.png';
 import ByuIIcon from './assets/educationIcons/byui.svg'
 
+import ScrawletLogo from './assets/appLogos/scrawlet.svg?react';
+
 // Modals are lazy-loaded making modals reset state on close.
 const CoverLetterGenerator = lazy(() => import('./modals/cover_letter_generator/CoverLetterGenerator.tsx'));
 const Counter = lazy(() => import('./modals/counter/counter.tsx'));
@@ -88,6 +90,7 @@ const SKILLS: { title: string; tags: { name: string; iconFile: string }[] }[] = 
             {name: 'CSS', iconFile: 'css'},
             {name: 'SASS/SCSS', iconFile: 'sass'},
             {name: 'Tailwind', iconFile: 'tailwind'},
+            {name: 'Chrome Extensions (Manifest V3)', iconFile: 'chrome'},
             {name: 'Responsive Design', iconFile: 'responsiveDesign'},
         ]
     },
@@ -119,6 +122,8 @@ const SKILLS: { title: string; tags: { name: string; iconFile: string }[] }[] = 
         title: 'APIs',
         tags: [
             {name: 'Gemini Flash API', iconFile: 'geminiFlashApi'},
+            {name: 'Chrome Extension APIs', iconFile: 'chromeExtensionAPI'},
+            {name: 'Service Workers', iconFile: 'serviceWorkers'},
             {name: 'Intuit API', iconFile: 'intuitApi'},
             {name: 'IP geolocation APIs', iconFile: 'ipGeolocationApi'},
             {name: 'RESTful API Design', iconFile: 'restfulApi'},
@@ -135,6 +140,10 @@ const SKILLS: { title: string; tags: { name: string; iconFile: string }[] }[] = 
             {name: 'Git', iconFile: 'git'},
             {name: 'GitHub', iconFile: 'github'},
             {name: 'GitHub Actions (CI/CD)', iconFile: 'githubActions'},
+            {name: 'Dependabot', iconFile: 'dependabot'},
+            {name: 'ESLint', iconFile: 'eslint'},
+            {name: 'Prettier', iconFile: 'prettier'},
+            {name: 'Chrome Web Store Publishing', iconFile: 'chromeWebStore'},
             {name: 'Azure DevOps (CI/CD)', iconFile: 'azureDevops'},
             {name: 'Docker', iconFile: 'docker'},
             {name: 'Render', iconFile: 'render'},
@@ -999,10 +1008,20 @@ function App() {
     // Component: multiple entries need the modal-open setters, which only exist once the component runs.
     const projects: Project[] = [
         {
+            icon: <ScrawletLogo aria-hidden="true"/>,
+            name: 'Scrawlet',
+            desc: "An open-source Chrome extension for leaving private sticky notes on any website, which reappear every time you return to that site. Built with a popup editor, an options page for editing and managing every note, a toolbar note count, Chrome sync storage, dark mode, and full keyboard support. Released end to end on the Chrome Web Store with a privacy policy and versioned GitHub releases, backed by a GitHub Actions CI pipeline and an automated Vitest test suite.",
+            tags: ['Claude', 'Git', 'GitHub', 'GitHub Actions (CI/CD)', 'JavaScript', 'HTML', 'CSS', 'Chrome Extensions (Manifest V3)', 'Chrome Extension APIs', 'Service Workers', 'Vitest (Unit Testing)', 'ESLint', 'Prettier', 'Dependabot', 'Chrome Web Store Publishing'],
+            link: {
+                type: 'live',
+                href: 'https://chromewebstore.google.com/detail/scrawlet/epdobeaojgbkjmcmkhhljicdepadgfgj'
+            },
+        },
+        {
             icon: ExternalLinkIcon,
             name: 'Instant Conversions',
             desc: "Built out of a real need: during the 10 days my wife and I spent in the NICU with our newborn son, hospital staff tracked his weight and other measurements in metric rather than the imperial units most parents know. This weight unit converter (g, kg, mt, mcg, mg, oz, lb) was born from that experience, built with real-time conversion, dark mode, and full accessibility support, backed by a GitHub Actions CI/CD pipeline and an automated Vitest/Playwright/axe-core test suite.",
-            tags: ['Git', 'GitHub', 'GitHub Actions (CI/CD)', 'Vite', 'React', 'TypeScript', 'CSS', 'Playwright (E2E Testing)', 'Axe-core (Accessibility Testing)', 'Vitest (Unit Testing)'],
+            tags: ['Git', 'GitHub', 'GitHub Actions (CI/CD)', 'Vite', 'React', 'TypeScript', 'CSS', 'Playwright (E2E Testing)', 'Axe-core (Accessibility Testing)', 'Vitest (Unit Testing)', 'ESLint', 'Dependabot'],
             link: {type: 'live', href: 'https://antonio-saucedo.github.io/conversions/'},
         },
         {
@@ -1162,23 +1181,23 @@ function App() {
                 <section className="margin-0-auto max-width-960px padding-48px-32px-0" id="projects">
                     <SectionHeader title="Projects"/>
                     <div className="projects-grid grid gap-16px">
-                        {projects.map((project, i) => (
+                        {projects.map((project) => (
                             <Fragment key={project.name}>
                                 <ProjectCard project={project}/>
                                 {/* Each modal renders right after the card whose "Open" button
                                 controls it, so DOM position stays tied to its trigger. */}
-                                {i === 1 && coverLetterGeneratorIsOpen && (
+                                {project.name === 'Cover Letter Generator' && coverLetterGeneratorIsOpen && (
                                     <Suspense fallback={null}>
                                         <CoverLetterGenerator isOpen={coverLetterGeneratorIsOpen}
                                                               onClose={() => setCoverLetterGeneratorIsOpen(false)}/>
                                     </Suspense>
                                 )}
-                                {i === 2 && counterIsOpen && (
+                                {project.name === 'React Counter' && counterIsOpen && (
                                     <Suspense fallback={null}>
                                         <Counter isOpen={counterIsOpen} onClose={() => setCounterIsOpen(false)}/>
                                     </Suspense>
                                 )}
-                                {i === 3 && ticTacToeIsOpen && (
+                                {project.name === 'Tic-Tac-Toe' && ticTacToeIsOpen && (
                                     <Suspense fallback={null}>
                                         <TicTacToe isOpen={ticTacToeIsOpen} onClose={closeTicTacToe}/>
                                     </Suspense>
